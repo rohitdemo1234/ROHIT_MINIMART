@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart - Rohit Mini Mart</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f9f9f9;
+            margin: 20px;
+        }
+        h2 {
+            color: #333;
+        }
+        table {
+            width: 90%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: #fff;
+            box-shadow: 0 0 10px #ccc;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        a {
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .remove-link {
+            color: red;
+        }
+        .qty-btn {
+            padding: 4px 8px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            border-radius: 4px;
+            margin: 0 5px;
+        }
+        .total {
+            font-size: 20px;
+            margin-top: 20px;
+        }
+        .checkout-btn {
+            display: inline-block;
+            margin-top: 20px;
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>🛒 Your Cart</h2>
+
+    {% if cart_products %}
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Price (₹)</th>
+            <th>Total (₹)</th>
+            <th>Action</th>
+        </tr>
+        {% for product in cart_products %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>
+                <a class="qty-btn" href="{% url 'decrease_quantity' product.id %}">➖</a>
+                {{ product.quantity }}
+                <a class="qty-btn" href="{% url 'increase_quantity' product.id %}">➕</a>
+            </td>
+            <td>{{ product.price }}</td>
+            <td>{{ product.total }}</td>
+            <td><a class="remove-link" href="{% url 'remove_from_cart' product.id %}">Remove</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p class="total"><strong>Total Bill: ₹{{ total_price }}</strong></p>
+
+    <a href="{% url 'checkout' %}" class="checkout-btn">✅ Proceed to Buy</a>
+
+    {% else %}
+    <p>Your cart is empty. <a href="{% url 'main_page' %}">Go back to shop 🛍️</a></p>
+    {% endif %}
+
+</body>
+</html>

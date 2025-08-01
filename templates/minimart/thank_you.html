@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Thank You</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f1f1;
+            text-align: center;
+            padding: 50px;
+        }
+        .box {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>✅ Thank You!</h1>
+        <p>Your order has been placed successfully.</p>
+        <a href="{% url 'main_page' %}">← Back to Home</a>
+    </div>
+</body>
+</html>
